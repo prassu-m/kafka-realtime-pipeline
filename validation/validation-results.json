@@ -1,0 +1,147 @@
+{
+  "validation": "local processor validation run with synthetic events",
+  "topics": {
+    "raw": "payments.raw",
+    "validated": "payments.validated",
+    "dlq": "payments.dlq",
+    "minute_aggregates": "payments.minute_aggregates"
+  },
+  "summary": {
+    "received": 11,
+    "validated": 7,
+    "duplicates": 1,
+    "dlq": 3,
+    "late": 1,
+    "aggregate_rows": 7,
+    "windows": 4,
+    "gross_revenue": "624.98",
+    "dlq_reasons": {
+      "late_event": 1,
+      "missing_field:customer_id": 1,
+      "negative_or_zero_amount": 1
+    }
+  },
+  "window_totals": [
+    {
+      "window_start": "2026-12-22T10:00:00Z",
+      "payment_count": 2,
+      "gross_amount": "195.50"
+    },
+    {
+      "window_start": "2026-12-22T10:01:00Z",
+      "payment_count": 2,
+      "gross_amount": "249.49"
+    },
+    {
+      "window_start": "2026-12-22T10:02:00Z",
+      "payment_count": 2,
+      "gross_amount": "119.99"
+    },
+    {
+      "window_start": "2026-12-22T10:03:00Z",
+      "payment_count": 1,
+      "gross_amount": "60.00"
+    }
+  ],
+  "minute_aggregates": [
+    {
+      "window_start": "2026-12-22T10:00:00Z",
+      "merchant_id": "merchant-a",
+      "payment_count": 1,
+      "gross_amount": "120.50"
+    },
+    {
+      "window_start": "2026-12-22T10:00:00Z",
+      "merchant_id": "merchant-b",
+      "payment_count": 1,
+      "gross_amount": "75.00"
+    },
+    {
+      "window_start": "2026-12-22T10:01:00Z",
+      "merchant_id": "merchant-a",
+      "payment_count": 1,
+      "gross_amount": "200.00"
+    },
+    {
+      "window_start": "2026-12-22T10:01:00Z",
+      "merchant_id": "merchant-b",
+      "payment_count": 1,
+      "gross_amount": "49.49"
+    },
+    {
+      "window_start": "2026-12-22T10:02:00Z",
+      "merchant_id": "merchant-a",
+      "payment_count": 1,
+      "gross_amount": "30.00"
+    },
+    {
+      "window_start": "2026-12-22T10:02:00Z",
+      "merchant_id": "merchant-c",
+      "payment_count": 1,
+      "gross_amount": "89.99"
+    },
+    {
+      "window_start": "2026-12-22T10:03:00Z",
+      "merchant_id": "merchant-b",
+      "payment_count": 1,
+      "gross_amount": "60.00"
+    }
+  ],
+  "routes": [
+    {
+      "event_id": "pay-1001",
+      "route": "validated",
+      "reason": null
+    },
+    {
+      "event_id": "pay-1002",
+      "route": "validated",
+      "reason": null
+    },
+    {
+      "event_id": "pay-1003",
+      "route": "validated",
+      "reason": null
+    },
+    {
+      "event_id": "pay-1002",
+      "route": "duplicate",
+      "reason": "duplicate_event_id"
+    },
+    {
+      "event_id": "pay-1004",
+      "route": "dlq",
+      "reason": "negative_or_zero_amount"
+    },
+    {
+      "event_id": "pay-1005",
+      "route": "dlq",
+      "reason": "missing_field:customer_id"
+    },
+    {
+      "event_id": "pay-1006",
+      "route": "validated",
+      "reason": null
+    },
+    {
+      "event_id": "pay-1007",
+      "route": "validated",
+      "reason": null
+    },
+    {
+      "event_id": "pay-1008",
+      "route": "validated",
+      "reason": null
+    },
+    {
+      "event_id": "pay-1009",
+      "route": "dlq",
+      "reason": "late_event"
+    },
+    {
+      "event_id": "pay-1010",
+      "route": "validated",
+      "reason": null
+    }
+  ]
+}
